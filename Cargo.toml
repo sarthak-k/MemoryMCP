@@ -1,0 +1,38 @@
+[package]
+name = "memory-mcp"
+version = "0.1.0"
+edition = "2021"
+description = "MCP server exposing a DynamoDB / DuckDb backed self-learning memory store"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std", "signal"] }
+
+# AWS SDK (dynamo backend)
+aws-config = { version = "1.5", features = ["behavior-version-latest"] }
+aws-sdk-dynamodb = "1.50"
+aws-credential-types = "1.2"
+
+# DuckDB (local backend) — bundled so we don't depend on a system libduckdb
+duckdb = { version = "1.1", features = ["bundled"] }
+
+# MCP server
+rmcp = { version = "0.2", features = ["server", "macros", "transport-io"] }
+
+# Serde / schema
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = { version = "0.8", features = ["chrono"] }
+
+# Misc
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+chrono-tz = "0.10"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+async-trait = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
